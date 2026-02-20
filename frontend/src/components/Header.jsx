@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Button } from '../components/ui/button';
 import { Menu, X, ChevronDown } from 'lucide-react';
@@ -7,9 +7,32 @@ import { headerData } from '../mockData';
 const Header = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isServicesOpen, setIsServicesOpen] = useState(false);
+  const dropdownRef = useRef(null);
+  const timeoutRef = useRef(null);
   const location = useLocation();
 
   const isActive = (path) => location.pathname === path;
+
+  const handleMouseEnter = () => {
+    if (timeoutRef.current) {
+      clearTimeout(timeoutRef.current);
+    }
+    setIsServicesOpen(true);
+  };
+
+  const handleMouseLeave = () => {
+    timeoutRef.current = setTimeout(() => {
+      setIsServicesOpen(false);
+    }, 200);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current);
+      }
+    };
+  }, []);
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-gray-900/95 backdrop-blur-sm border-b border-gray-800">
@@ -24,18 +47,19 @@ const Header = () => {
           </Link>
           
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center space-x-12">
+          <nav className="hidden lg:flex items-center space-x-16">
             {headerData.navigation.map((item) => {
               if (item.hasDropdown) {
                 return (
                   <div
                     key={item.id}
+                    ref={dropdownRef}
                     className="relative"
-                    onMouseEnter={() => setIsServicesOpen(true)}
-                    onMouseLeave={() => setIsServicesOpen(false)}
+                    onMouseEnter={handleMouseEnter}
+                    onMouseLeave={handleMouseLeave}
                   >
                     <button
-                      className={`flex items-center space-x-1 font-medium transition-colors text-base ${
+                      className={`flex items-center space-x-1 font-medium transition-colors text-lg ${
                         location.pathname.startsWith('/services')
                           ? 'text-emerald-400'
                           : 'text-gray-300 hover:text-emerald-400'
@@ -46,46 +70,57 @@ const Header = () => {
                     </button>
                     
                     {isServicesOpen && (
-                      <div className="absolute top-full left-0 mt-2 w-64 bg-gray-800 border border-gray-700 rounded-lg shadow-xl py-2 z-50">
+                      <div 
+                        className="absolute top-full left-0 mt-2 w-72 bg-gray-800 border border-gray-700 rounded-lg shadow-2xl py-2 z-50"
+                        onMouseEnter={handleMouseEnter}
+                        onMouseLeave={handleMouseLeave}
+                      >
                         <Link
                           to="/services"
-                          className="block px-4 py-2 text-gray-300 hover:bg-gray-700 hover:text-emerald-400 transition-colors font-semibold border-b border-gray-700"
+                          onClick={() => setIsServicesOpen(false)}
+                          className="block px-5 py-3 text-gray-300 hover:bg-gray-700 hover:text-emerald-400 transition-colors font-semibold border-b border-gray-700"
                         >
                           All Services
                         </Link>
                         <Link
                           to="/services/logistics"
-                          className="block px-4 py-2 text-gray-300 hover:bg-gray-700 hover:text-emerald-400 transition-colors"
+                          onClick={() => setIsServicesOpen(false)}
+                          className="block px-5 py-3 text-gray-300 hover:bg-gray-700 hover:text-emerald-400 transition-colors"
                         >
                           Logistics
                         </Link>
                         <Link
                           to="/services/automotive"
-                          className="block px-4 py-2 text-gray-300 hover:bg-gray-700 hover:text-emerald-400 transition-colors"
+                          onClick={() => setIsServicesOpen(false)}
+                          className="block px-5 py-3 text-gray-300 hover:bg-gray-700 hover:text-emerald-400 transition-colors"
                         >
                           Automotive
                         </Link>
                         <Link
                           to="/services/commercial-trading"
-                          className="block px-4 py-2 text-gray-300 hover:bg-gray-700 hover:text-emerald-400 transition-colors"
+                          onClick={() => setIsServicesOpen(false)}
+                          className="block px-5 py-3 text-gray-300 hover:bg-gray-700 hover:text-emerald-400 transition-colors"
                         >
                           Commercial Trading
                         </Link>
                         <Link
                           to="/services/management-services"
-                          className="block px-4 py-2 text-gray-300 hover:bg-gray-700 hover:text-emerald-400 transition-colors"
+                          onClick={() => setIsServicesOpen(false)}
+                          className="block px-5 py-3 text-gray-300 hover:bg-gray-700 hover:text-emerald-400 transition-colors"
                         >
                           Management Services
                         </Link>
                         <Link
                           to="/services/information-media"
-                          className="block px-4 py-2 text-gray-300 hover:bg-gray-700 hover:text-emerald-400 transition-colors"
+                          onClick={() => setIsServicesOpen(false)}
+                          className="block px-5 py-3 text-gray-300 hover:bg-gray-700 hover:text-emerald-400 transition-colors"
                         >
                           Information Media
                         </Link>
                         <Link
                           to="/services/information-technology"
-                          className="block px-4 py-2 text-gray-300 hover:bg-gray-700 hover:text-emerald-400 transition-colors"
+                          onClick={() => setIsServicesOpen(false)}
+                          className="block px-5 py-3 text-gray-300 hover:bg-gray-700 hover:text-emerald-400 transition-colors"
                         >
                           Information Technology
                         </Link>
@@ -99,7 +134,7 @@ const Header = () => {
                 <Link
                   key={item.id}
                   to={item.path}
-                  className={`font-medium transition-colors text-base ${
+                  className={`font-medium transition-colors text-lg ${
                     isActive(item.path)
                       ? 'text-emerald-400'
                       : 'text-gray-300 hover:text-emerald-400'
@@ -111,7 +146,7 @@ const Header = () => {
             })}
             
             <Link to="/contact">
-              <Button className="bg-emerald-600 hover:bg-emerald-700 text-white ml-4">
+              <Button className="bg-emerald-600 hover:bg-emerald-700 text-white ml-8 text-base px-6 py-2.5">
                 Contact Us
               </Button>
             </Link>
