@@ -24,7 +24,7 @@ const Header = () => {
           </Link>
           
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center space-x-8">
+          <nav className="hidden lg:flex items-center space-x-12">
             {headerData.navigation.map((item) => {
               if (item.hasDropdown) {
                 return (
@@ -35,7 +35,7 @@ const Header = () => {
                     onMouseLeave={() => setIsServicesOpen(false)}
                   >
                     <button
-                      className={`flex items-center space-x-1 font-medium transition-colors ${
+                      className={`flex items-center space-x-1 font-medium transition-colors text-base ${
                         location.pathname.startsWith('/services')
                           ? 'text-emerald-400'
                           : 'text-gray-300 hover:text-emerald-400'
@@ -46,7 +46,13 @@ const Header = () => {
                     </button>
                     
                     {isServicesOpen && (
-                      <div className="absolute top-full left-0 mt-2 w-64 bg-gray-800 border border-gray-700 rounded-lg shadow-xl py-2">
+                      <div className="absolute top-full left-0 mt-2 w-64 bg-gray-800 border border-gray-700 rounded-lg shadow-xl py-2 z-50">
+                        <Link
+                          to="/services"
+                          className="block px-4 py-2 text-gray-300 hover:bg-gray-700 hover:text-emerald-400 transition-colors font-semibold border-b border-gray-700"
+                        >
+                          All Services
+                        </Link>
                         <Link
                           to="/services/logistics"
                           className="block px-4 py-2 text-gray-300 hover:bg-gray-700 hover:text-emerald-400 transition-colors"
@@ -93,7 +99,7 @@ const Header = () => {
                 <Link
                   key={item.id}
                   to={item.path}
-                  className={`font-medium transition-colors ${
+                  className={`font-medium transition-colors text-base ${
                     isActive(item.path)
                       ? 'text-emerald-400'
                       : 'text-gray-300 hover:text-emerald-400'
@@ -105,7 +111,7 @@ const Header = () => {
             })}
             
             <Link to="/contact">
-              <Button className="bg-emerald-600 hover:bg-emerald-700 text-white">
+              <Button className="bg-emerald-600 hover:bg-emerald-700 text-white ml-4">
                 Contact Us
               </Button>
             </Link>

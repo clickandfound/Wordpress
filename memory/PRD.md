@@ -1,139 +1,235 @@
-# Scan Tech Group Landing Page - Product Requirements Document
+# Scan Tech Group Multi-Page Website - Product Requirements Document
 
 ## Original Problem Statement
-Create a landing page for Scan Tech Group website using content from the provided PDF. Design should be modern, clean, corporate with green and grey color scheme.
+Redesign Scan Tech Group website taking inspiration from https://www.mobhholding.com/. Create Home page, Services pages, About Us page, and Contact Us page with modern, dark, professional design similar to MOBH's layout and structure.
 
 ## Project Overview
-**Project Name**: Scan Tech Group Corporate Landing Page
-**Type**: Frontend-only Landing Page (with mock data)
-**Tech Stack**: React, Tailwind CSS, Shadcn UI Components
+**Project Name**: Scan Tech Group Corporate Multi-Page Website
+**Type**: Frontend-only Multi-Page Website (with mock data)
+**Tech Stack**: React, Tailwind CSS, Shadcn UI Components, React Router
+**Design Inspiration**: MOBH Holding Company website
 
-## User Personas
-1. **Business Decision Makers**: Corporate executives looking for diversified business solutions
-2. **Procurement Officers**: Professionals seeking logistics, automotive, or trading partners
-3. **Potential Partners**: Companies interested in strategic partnerships
-4. **Job Seekers**: Professionals interested in joining a global organization
+## Design Approach
+Taking inspiration from MOBH website:
+- Dark professional theme (gray-900/gray-800 backgrounds)
+- Full-width hero sections with large typography
+- Grid-based service layouts
+- Smooth transitions and hover effects
+- Emerald green accent color (#059669)
+- Large impactful imagery
+- Stats counter section
+- Professional navigation with dropdown
 
-## Core Requirements (Static)
+## Pages Implemented (December 2025)
 
-### Design Requirements
-- Modern, clean, corporate aesthetic
-- Green (#059669, #10b981) and Grey (#6b7280, #374151, #1f2937) color scheme
-- Responsive design for all screen sizes
-- Smooth scrolling navigation
-- Professional imagery from Unsplash/Pexels
-- Proper whitespace and typography
-- Micro-animations on hover states
-
-### Content Requirements
-- Company overview and history (40+ years)
-- Global presence statistics (8 countries, 20+ companies, 5000+ professionals)
-- 6 Core service sectors with descriptions
-- Why Choose Us section (6 key differentiators)
-- About section (vision, mission, values)
-- Contact form with validation
-- Professional header and footer
-
-## What's Been Implemented (December 2025)
-
-### ✅ Phase 1: Frontend Development (Completed)
-
-**Date**: December 21, 2025
-
-**Components Created**:
-1. **mockData.js** - All content data extracted from PDF
-2. **HomePage.jsx** - Main landing page component with all sections
-3. **Updated App.js** - Routing configuration
-4. **Updated App.css** - Custom styles and animations
-
-**Sections Implemented**:
-- ✅ Fixed Header Navigation with smooth scroll
-- ✅ Hero Section with CTAs
-- ✅ Stats Section (40+ years, 8 countries, 20+ companies, 5000+ professionals)
-- ✅ Why Choose Us Section (6 feature cards)
-- ✅ Services Section (6 core sectors with images)
-- ✅ About Section (who we are, journey, leadership, vision, mission, values)
-- ✅ Contact Section (contact info + working form)
-- ✅ Footer with company info and quick links
+### ✅ 1. Home Page
+**Sections**:
+- Full-screen hero slider (6 slides, auto-play, manual navigation)
+- Chairman/Leadership message section
+- Services grid (6 sectors in 3x2 layout)
+- Animated stats counter (Employees, Sectors, Countries, Companies)
+- Why Choose Us section (6 feature cards)
+- CTA section with gradient background
+- Footer with company info
 
 **Features**:
-- ✅ Smooth scroll navigation
-- ✅ Hover animations on cards and buttons
-- ✅ Responsive grid layouts (3x2 for cards)
-- ✅ Professional imagery from curated sources
-- ✅ Contact form with mock submission
-- ✅ Success message on form submission
-- ✅ Green/Grey corporate color scheme
-- ✅ Lucide-react icons (no emoji icons)
-- ✅ Shadcn UI components (Card, Button, Input, Textarea, Label)
+- Auto-rotating hero slider with navigation arrows and indicators
+- Smooth scroll to sections
+- Hover effects on service cards
+- Image zoom on hover
+- Animated counters with smooth counting effect
 
-**Design Compliance**:
-- ✅ No dark colorful gradients
-- ✅ Clean, modern typography
-- ✅ Proper spacing and whitespace (2-3x comfortable)
-- ✅ Professional color contrast
-- ✅ Micro-animations on interactions
-- ✅ No AI assistant emojis
+### ✅ 2. Service Detail Pages (Dynamic)
+**Route**: `/services/:slug`
+**Services**:
+- Logistics
+- Automotive
+- Commercial Trading
+- Management Services
+- Information Media
+- Information Technology
 
-**Testing**:
-- ✅ All navigation buttons working
-- ✅ CTA buttons functional
-- ✅ Contact form inputs working
-- ✅ Smooth scrolling verified
-- ✅ Visual design verified via screenshots
+**Sections**:
+- Hero section with service image
+- About the service description
+- Service stats (3 key metrics)
+- Capabilities/Features list (6 items with checkmarks)
+- Other services grid (3 related services)
+- CTA section
 
-## Prioritized Backlog
+### ✅ 3. About Us Page
+**Route**: `/about`
+**Sections**:
+- Hero section with company image
+- Stats bar (4 key metrics)
+- Who We Are section
+- Our Journey section
+- Our Leadership & Team section
+- Vision & Mission cards (side-by-side, gradient backgrounds)
+- Core Values grid (5 values with icons)
+- CTA section with dual buttons
 
-### P0 Features (Not Yet Implemented)
-None - Frontend MVP complete
+### ✅ 4. Contact Us Page
+**Route**: `/contact`
+**Sections**:
+- Hero section with gradient background
+- Contact info cards (4 cards: Location, Phone, Email, Working Hours)
+- Contact form (Name, Email, Phone, Company, Subject, Message)
+- Map placeholder section
+- Footer
 
-### P1 Features (Next Phase - Backend)
-1. **Backend API Development**
-   - Contact form submission endpoint
-   - Email notification service
-   - Form data storage in MongoDB
-   
-2. **Database Models**
-   - ContactInquiry model (name, email, company, message, timestamp)
-   
-3. **Email Integration**
-   - Contact form email notifications
-   - Auto-response to inquiries
+**Features**:
+- Working form with validation
+- Success message on submission
+- Dark theme form inputs
+- Hover effects on info cards
 
-### P2 Features (Future Enhancements)
-1. **Content Management**
-   - Admin panel for content updates
-   - Service details pages
-   - News/blog section
+## Components Created
 
-2. **Advanced Features**
-   - Newsletter subscription
-   - Multi-language support
-   - Client testimonials
-   - Case studies section
-   - Career opportunities page
-   - Image gallery
-   - Video introductions
+### Shared Components:
+1. **Header.jsx** - Fixed navigation with dropdown menu for services
+2. **Footer.jsx** - Comprehensive footer with links, services, contact info
+3. **Shadcn UI Components** - Button, Card, Input, Textarea, Label
 
-3. **Analytics & SEO**
-   - Google Analytics integration
-   - SEO optimization
-   - Meta tags and descriptions
-   - Sitemap generation
+## Design Features Implemented
 
-## Next Tasks
-1. ✅ Present frontend to user for feedback
-2. 📋 Gather any design changes or content updates
-3. 📋 Prepare for backend development (if requested)
-4. 📋 Implement contact form API endpoint
-5. 📋 Add email notification service
+### Color Scheme:
+- Background: Gray-900 (#111827) and Gray-800 (#1f2937)
+- Primary: Emerald-600 (#059669)
+- Text: White and Gray-300/400
+- Accent: Emerald-400 for highlights
 
-## Notes
-- All content extracted from Scan Tech Group PDF
-- Using mock data for frontend demonstration
-- Images sourced from Unsplash and Pexels (commercial license)
-- Contact details are placeholder (need actual company information)
-- Ready for backend integration when approved
+### Typography:
+- Large bold headings (text-5xl to text-7xl)
+- Clean sans-serif font
+- Proper hierarchy and spacing
+
+### Visual Effects:
+- Image zoom on hover (scale-110)
+- Card border color change on hover
+- Button hover lift effect
+- Smooth transitions (300ms-500ms)
+- Gradient overlays on images
+- Backdrop blur on header
+- Animated counters
+
+### Layout:
+- Container-based responsive design
+- Grid layouts (2-col, 3-col, 4-col)
+- Full-width sections
+- Proper spacing (py-20 for sections)
+- Max-width constraints for readability
+
+## Navigation Structure
+```
+Home (/)
+├── Services (dropdown)
+│   ├── Logistics (/services/logistics)
+│   ├── Automotive (/services/automotive)
+│   ├── Commercial Trading (/services/commercial-trading)
+│   ├── Management Services (/services/management-services)
+│   ├── Information Media (/services/information-media)
+│   └── Information Technology (/services/information-technology)
+├── About Us (/about)
+└── Contact (/contact)
+```
+
+## Mock Data Structure
+All content stored in `/app/frontend/src/mockData.js`:
+- headerData (navigation)
+- heroSlides (6 slides with images and content)
+- chairmanMessage
+- servicesData (6 services with full details)
+- statsData (4 metrics)
+- aboutData (complete about page content)
+- contactData (contact information)
+- footerData (footer links and info)
+
+## Responsive Design
+- Mobile: Stack layouts, hamburger menu
+- Tablet: 2-column grids
+- Desktop: 3-4 column grids
+- Breakpoints: sm, md, lg (Tailwind defaults)
+
+## Testing Completed
+- ✅ All pages load correctly
+- ✅ Hero slider auto-play and manual navigation work
+- ✅ All navigation links functional
+- ✅ Service dropdown menu works
+- ✅ Contact form accepts input
+- ✅ Form submission with success message
+- ✅ Hover effects working
+- ✅ Responsive layout verified
+- ✅ Image loading successful
+- ✅ Smooth scrolling functional
+
+## What's NOT Included (Frontend Only)
+- Backend API
+- Database integration
+- Real form submission
+- Email notifications
+- Authentication
+- Content management system
+
+## Next Action Items
+
+### P0 - Backend Development (When Ready)
+1. Contact form API endpoint
+2. Email notification service
+3. Form data storage in MongoDB
+4. API for dynamic content management
+
+### P1 - Enhancements
+1. Add news/blog section (similar to MOBH)
+2. Add projects/portfolio section
+3. Add company logos showcase
+4. Add testimonials section
+5. Add team member profiles
+6. Add career opportunities page
+
+### P2 - Advanced Features
+1. Multi-language support
+2. Search functionality
+3. Newsletter subscription
+4. Social media integration
+5. Live chat integration
+6. Analytics integration
+7. SEO optimization
+8. Sitemap generation
+
+## Design Inspiration Summary
+From MOBH Holding website, we adopted:
+- ✅ Dark professional theme
+- ✅ Full-width hero slider concept
+- ✅ Large typography for impact
+- ✅ Grid-based service cards
+- ✅ Stats counter section
+- ✅ Professional navigation
+- ✅ Gradient CTAs
+- ✅ Full-width sections
+- ✅ Service detail page structure
+
+## Files Created/Modified
+**New Files**:
+- `/app/frontend/src/mockData.js` (overwritten with multi-page data)
+- `/app/frontend/src/components/Header.jsx`
+- `/app/frontend/src/components/Footer.jsx`
+- `/app/frontend/src/pages/HomePage.jsx` (overwritten)
+- `/app/frontend/src/pages/ServiceDetailPage.jsx`
+- `/app/frontend/src/pages/AboutPage.jsx`
+- `/app/frontend/src/pages/ContactPage.jsx`
+
+**Modified Files**:
+- `/app/frontend/src/App.js` (added routes)
+- `/app/frontend/src/App.css` (dark theme styles)
+
+## Technology Versions
+- React: 19.0.0
+- React Router DOM: 7.5.1
+- Tailwind CSS: 3.4.17
+- Shadcn UI: Latest
+- Lucide React: 0.507.0
 
 ---
 *Last Updated: December 21, 2025*
+*Status: Frontend MVP Complete - Multi-Page Website with Dark Professional Theme*
