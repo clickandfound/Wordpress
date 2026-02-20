@@ -47,7 +47,7 @@ const Header = () => {
           </Link>
           
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center space-x-16">
+          <nav className="hidden lg:flex items-center space-x-20">
             {headerData.navigation.map((item) => {
               if (item.hasDropdown) {
                 return (
@@ -146,7 +146,7 @@ const Header = () => {
             })}
             
             <Link to="/contact">
-              <Button className="bg-emerald-600 hover:bg-emerald-700 text-white ml-8 text-base px-6 py-2.5">
+              <Button className="bg-emerald-600 hover:bg-emerald-700 text-white ml-12 text-base px-6 py-2.5">
                 Contact Us
               </Button>
             </Link>
