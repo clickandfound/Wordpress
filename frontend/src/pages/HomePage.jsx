@@ -1,141 +1,208 @@
-import React, { useState } from 'react';
-import { Button } from '../components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/card';
-import { Input } from '../components/ui/input';
-import { Textarea } from '../components/ui/textarea';
-import { Label } from '../components/ui/label';
-import { 
-  Award, Globe, Handshake, Users, TrendingUp, Lightbulb,
-  Truck, Car, ShoppingCart, Briefcase, Monitor, Laptop,
-  Mail, Phone, MapPin, ArrowRight, CheckCircle2
-} from 'lucide-react';
-import { heroData, statsData, whyChooseUsData, servicesData, aboutData, contactData } from '../mockData';
-
-// Icon mapping
-const iconMap = {
-  Award, Globe, Handshake, Users, TrendingUp, Lightbulb,
-  Truck, Car, ShoppingCart, Briefcase, Monitor, Laptop
-};
+import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
+import { ChevronLeft, ChevronRight, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { Card, CardContent } from '../components/ui/card';
+import Header from '../components/Header';
+import Footer from '../components/Footer';
+import { heroSlides, chairmanMessage, servicesData, statsData } from '../mockData';
 
 const HomePage = () => {
-  const [formData, setFormData] = useState(contactData.formFields);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitSuccess, setSubmitSuccess] = useState(false);
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const [counters, setCounters] = useState(statsData.map(() => 0));
 
-  const handleInputChange = (e) => {
-    const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
+  // Hero slider auto-play
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, []);
+
+  // Animated counters
+  useEffect(() => {
+    const duration = 2000;
+    const steps = 60;
+    const stepDuration = duration / steps;
+
+    const timers = statsData.map((stat, index) => {
+      const target = parseInt(stat.value);
+      const increment = target / steps;
+      let current = 0;
+
+      return setInterval(() => {
+        current += increment;
+        if (current >= target) {
+          setCounters(prev => {
+            const newCounters = [...prev];
+            newCounters[index] = target;
+            return newCounters;
+          });
+          clearInterval(timers[index]);
+        } else {
+          setCounters(prev => {
+            const newCounters = [...prev];
+            newCounters[index] = Math.floor(current);
+            return newCounters;
+          });
+        }
+      }, stepDuration);
+    });
+
+    return () => timers.forEach(timer => clearInterval(timer));
+  }, []);
+
+  const nextSlide = () => {
+    setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-    
-    // Mock submission
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setSubmitSuccess(true);
-      setFormData(contactData.formFields);
-      
-      setTimeout(() => setSubmitSuccess(false), 5000);
-    }, 1500);
+  const prevSlide = () => {
+    setCurrentSlide((prev) => (prev - 1 + heroSlides.length) % heroSlides.length);
   };
 
-  const scrollToSection = (sectionId) => {
-    const element = document.getElementById(sectionId);
-    element?.scrollIntoView({ behavior: 'smooth' });
+  const goToSlide = (index) => {
+    setCurrentSlide(index);
   };
 
   return (
-    <div className="min-h-screen bg-white">
-      {/* Header/Navigation */}
-      <header className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-b border-gray-200">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-20">
-            <div className="flex items-center space-x-2">
-              <div className="w-10 h-10 bg-gradient-to-br from-emerald-600 to-emerald-700 rounded-lg flex items-center justify-center">
-                <span className="text-white font-bold text-xl">ST</span>
-              </div>
-              <span className="text-2xl font-bold text-gray-900">Scan Tech Group</span>
+    <div className="min-h-screen bg-gray-900">
+      <Header />
+
+      {/* Hero Slider */}
+      <section className="relative h-screen overflow-hidden mt-20">
+        {heroSlides.map((slide, index) => (
+          <div
+            key={slide.id}
+            className={`absolute inset-0 transition-opacity duration-1000 ${
+              index === currentSlide ? 'opacity-100' : 'opacity-0'
+            }`}
+          >
+            <div className="absolute inset-0">
+              <img
+                src={slide.image}
+                alt={slide.title}
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-r from-gray-900 via-gray-900/80 to-transparent"></div>
             </div>
             
-            <nav className="hidden md:flex items-center space-x-8">
-              <button onClick={() => scrollToSection('services')} className="text-gray-600 hover:text-emerald-600 font-medium transition-colors">
-                Services
-              </button>
-              <button onClick={() => scrollToSection('why-choose-us')} className="text-gray-600 hover:text-emerald-600 font-medium transition-colors">
-                Why Us
-              </button>
-              <button onClick={() => scrollToSection('about')} className="text-gray-600 hover:text-emerald-600 font-medium transition-colors">
-                About
-              </button>
-              <Button onClick={() => scrollToSection('contact')} className="bg-emerald-600 hover:bg-emerald-700 text-white">
-                Contact Us
-              </Button>
-            </nav>
+            <div className="relative h-full container mx-auto px-4 sm:px-6 lg:px-8 flex items-center">
+              <div className="max-w-3xl">
+                <h1 className="text-6xl md:text-8xl font-bold text-white mb-4 tracking-tight">
+                  {slide.title}
+                </h1>
+                <p className="text-2xl md:text-3xl text-emerald-400 font-semibold mb-4">
+                  {slide.subtitle}
+                </p>
+                <p className="text-lg md:text-xl text-gray-300 mb-8 leading-relaxed">
+                  {slide.description}
+                </p>
+                <Link to={slide.link}>
+                  <button className="bg-emerald-600 hover:bg-emerald-700 text-white px-8 py-4 text-lg font-semibold rounded-lg inline-flex items-center group transition-all">
+                    Learn More
+                    <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
+                  </button>
+                </Link>
+              </div>
+            </div>
+          </div>
+        ))}
+
+        {/* Navigation Arrows */}
+        <button
+          onClick={prevSlide}
+          className="absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-white/10 hover:bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center text-white transition-all z-10"
+        >
+          <ChevronLeft className="h-6 w-6" />
+        </button>
+        <button
+          onClick={nextSlide}
+          className="absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-white/10 hover:bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center text-white transition-all z-10"
+        >
+          <ChevronRight className="h-6 w-6" />
+        </button>
+
+        {/* Slide Indicators */}
+        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex space-x-3 z-10">
+          {heroSlides.map((_, index) => (
+            <button
+              key={index}
+              onClick={() => goToSlide(index)}
+              className={`w-3 h-3 rounded-full transition-all ${
+                index === currentSlide
+                  ? 'bg-emerald-500 w-8'
+                  : 'bg-white/50 hover:bg-white/75'
+              }`}
+            />
+          ))}
+        </div>
+      </section>
+
+      {/* Chairman Message */}
+      <section className="py-20 bg-gray-800">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-5xl mx-auto">
+            <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
+              {chairmanMessage.title}
+            </h2>
+            <p className="text-xl text-gray-300 leading-relaxed mb-8">
+              {chairmanMessage.message}
+            </p>
+            <Link
+              to={chairmanMessage.readMoreLink}
+              className="text-emerald-400 hover:text-emerald-300 font-semibold inline-flex items-center group"
+            >
+              Read More
+              <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
+            </Link>
           </div>
         </div>
-      </header>
+      </section>
 
-      {/* Hero Section */}
-      <section className="relative pt-32 pb-20 overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          <img 
-            src={heroData.heroImage} 
-            alt="Corporate building" 
-            className="w-full h-full object-cover opacity-10"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-white via-white/95 to-white"></div>
-        </div>
-        
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="max-w-4xl mx-auto text-center">
-            <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-gray-900 mb-6 leading-tight">
-              {heroData.title}
-            </h1>
-            <p className="text-2xl md:text-3xl text-emerald-600 font-semibold mb-6">
-              {heroData.subtitle}
-            </p>
-            <p className="text-lg md:text-xl text-gray-600 mb-10 max-w-3xl mx-auto leading-relaxed">
-              {heroData.description}
-            </p>
-            
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Button 
-                onClick={() => scrollToSection('services')}
-                size="lg" 
-                className="bg-emerald-600 hover:bg-emerald-700 text-white px-8 py-6 text-lg group"
-              >
-                {heroData.ctaPrimary}
-                <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
-              </Button>
-              <Button 
-                onClick={() => scrollToSection('contact')}
-                size="lg" 
-                variant="outline" 
-                className="border-2 border-emerald-600 text-emerald-600 hover:bg-emerald-50 px-8 py-6 text-lg"
-              >
-                {heroData.ctaSecondary}
-              </Button>
-            </div>
+      {/* Services Grid */}
+      <section className="py-20 bg-gray-900">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {servicesData.map((service) => (
+              <Link key={service.id} to={`/services/${service.slug}`}>
+                <Card className="bg-gray-800 border-gray-700 overflow-hidden group hover:border-emerald-600 transition-all duration-300 h-full">
+                  <div className="relative h-64 overflow-hidden">
+                    <img
+                      src={service.image}
+                      alt={service.title}
+                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/50 to-transparent"></div>
+                    <div className="absolute bottom-0 left-0 right-0 p-6">
+                      <h3 className="text-2xl font-bold text-white mb-2">{service.title}</h3>
+                    </div>
+                  </div>
+                  <CardContent className="p-6">
+                    <p className="text-gray-400 leading-relaxed mb-4">
+                      {service.shortDescription}
+                    </p>
+                    <span className="text-emerald-400 hover:text-emerald-300 font-semibold inline-flex items-center group-hover:translate-x-1 transition-transform">
+                      Learn More
+                      <ArrowRight className="ml-2 h-4 w-4" />
+                    </span>
+                  </CardContent>
+                </Card>
+              </Link>
+            ))}
           </div>
         </div>
       </section>
 
       {/* Stats Section */}
-      <section className="py-16 bg-gray-50">
+      <section className="py-20 bg-gray-800">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {statsData.map((stat) => (
+            {statsData.map((stat, index) => (
               <div key={stat.id} className="text-center">
-                <div className="text-4xl md:text-5xl font-bold text-emerald-600 mb-2">
-                  {stat.value}
+                <div className="text-5xl md:text-6xl font-bold text-emerald-400 mb-2">
+                  {counters[index]}{stat.suffix}
                 </div>
-                <div className="text-lg font-semibold text-gray-900 mb-1">
+                <div className="text-lg font-semibold text-white tracking-wider">
                   {stat.label}
-                </div>
-                <div className="text-sm text-gray-600">
-                  {stat.description}
                 </div>
               </div>
             ))}
@@ -143,331 +210,58 @@ const HomePage = () => {
         </div>
       </section>
 
-      {/* Why Choose Us Section */}
-      <section id="why-choose-us" className="py-20 bg-white">
+      {/* Why Choose Us */}
+      <section className="py-20 bg-gray-900">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-              {whyChooseUsData.title}
+          <div className="max-w-4xl mx-auto text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
+              Why Choose Scan Tech Group
             </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              {whyChooseUsData.subtitle}
+            <p className="text-xl text-gray-400">
+              Four decades of excellence delivering reliable solutions across multiple sectors
             </p>
           </div>
           
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {whyChooseUsData.features.map((feature) => {
-              const IconComponent = iconMap[feature.icon];
-              return (
-                <Card key={feature.id} className="border-gray-200 hover:border-emerald-500 hover:shadow-lg transition-all duration-300">
-                  <CardHeader>
-                    <div className="w-14 h-14 bg-emerald-100 rounded-lg flex items-center justify-center mb-4">
-                      <IconComponent className="h-7 w-7 text-emerald-600" />
-                    </div>
-                    <CardTitle className="text-xl text-gray-900">{feature.title}</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <CardDescription className="text-gray-600 leading-relaxed">
-                      {feature.description}
-                    </CardDescription>
-                  </CardContent>
-                </Card>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Services Section */}
-      <section id="services" className="py-20 bg-gray-50">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-              {servicesData.title}
-            </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              {servicesData.subtitle}
-            </p>
-          </div>
-          
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {servicesData.services.map((service) => {
-              const IconComponent = iconMap[service.icon];
-              return (
-                <Card key={service.id} className="overflow-hidden border-gray-200 hover:shadow-xl transition-all duration-300 group">
-                  <div className="relative h-48 overflow-hidden bg-gray-200">
-                    <img 
-                      src={service.image} 
-                      alt={service.title}
-                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
-                    <div className="absolute bottom-4 left-4">
-                      <div className="w-12 h-12 bg-emerald-600 rounded-lg flex items-center justify-center">
-                        <IconComponent className="h-6 w-6 text-white" />
-                      </div>
-                    </div>
-                  </div>
-                  <CardHeader>
-                    <CardTitle className="text-xl text-gray-900">{service.title}</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <CardDescription className="text-gray-600 leading-relaxed">
-                      {service.description}
-                    </CardDescription>
-                  </CardContent>
-                </Card>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* About Section */}
-      <section id="about" className="py-20 bg-white">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-              {aboutData.title}
-            </h2>
-            <p className="text-xl text-emerald-600 font-semibold">
-              {aboutData.subtitle}
-            </p>
-          </div>
-          
-          <div className="max-w-5xl mx-auto">
-            <div className="grid md:grid-cols-1 gap-8 mb-12">
-              {aboutData.content.map((item) => (
-                <div key={item.id} className="bg-gray-50 p-8 rounded-xl">
-                  <h3 className="text-2xl font-bold text-gray-900 mb-4">{item.heading}</h3>
-                  <p className="text-gray-600 leading-relaxed text-lg">{item.text}</p>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+            {[
+              { title: "40+ Years Experience", desc: "Proven track record of excellence" },
+              { title: "Global Presence", desc: "Operations across 8 countries" },
+              { title: "Diverse Portfolio", desc: "6 major business sectors" },
+              { title: "Expert Team", desc: "5,000+ skilled professionals" },
+              { title: "Innovation Focus", desc: "Cutting-edge solutions" },
+              { title: "Trusted Partner", desc: "Long-term relationships" }
+            ].map((item, index) => (
+              <div key={index} className="bg-gray-800 p-8 rounded-lg border border-gray-700 hover:border-emerald-600 transition-all">
+                <div className="w-12 h-12 bg-emerald-600/20 rounded-lg flex items-center justify-center mb-4">
+                  <CheckCircle2 className="h-6 w-6 text-emerald-400" />
                 </div>
-              ))}
-            </div>
-            
-            <div className="grid md:grid-cols-2 gap-8 mt-12">
-              <Card className="border-emerald-200 bg-emerald-50">
-                <CardHeader>
-                  <CardTitle className="text-2xl text-gray-900">Our Vision</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-gray-700 leading-relaxed">{aboutData.vision}</p>
-                </CardContent>
-              </Card>
-              
-              <Card className="border-emerald-200 bg-emerald-50">
-                <CardHeader>
-                  <CardTitle className="text-2xl text-gray-900">Our Mission</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-gray-700 leading-relaxed">{aboutData.mission}</p>
-                </CardContent>
-              </Card>
-            </div>
-            
-            <div className="mt-12 text-center">
-              <h3 className="text-2xl font-bold text-gray-900 mb-6">Our Core Values</h3>
-              <div className="flex flex-wrap justify-center gap-4">
-                {aboutData.values.map((value, index) => (
-                  <div 
-                    key={index}
-                    className="px-6 py-3 bg-emerald-600 text-white rounded-full font-semibold text-lg"
-                  >
-                    {value}
-                  </div>
-                ))}
+                <h3 className="text-xl font-bold text-white mb-2">{item.title}</h3>
+                <p className="text-gray-400">{item.desc}</p>
               </div>
-            </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Contact Section */}
-      <section id="contact" className="py-20 bg-gray-50">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-4xl mx-auto">
-            <div className="text-center mb-12">
-              <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-                {contactData.title}
-              </h2>
-              <p className="text-xl text-gray-600">
-                {contactData.subtitle}
-              </p>
-            </div>
-            
-            <div className="grid md:grid-cols-2 gap-8">
-              <div>
-                <Card className="h-full border-gray-200">
-                  <CardHeader>
-                    <CardTitle className="text-2xl text-gray-900">Contact Information</CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-6">
-                    <div className="flex items-start space-x-4">
-                      <div className="w-12 h-12 bg-emerald-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                        <MapPin className="h-6 w-6 text-emerald-600" />
-                      </div>
-                      <div>
-                        <h4 className="font-semibold text-gray-900 mb-1">Headquarters</h4>
-                        <p className="text-gray-600">{contactData.headquarters}</p>
-                      </div>
-                    </div>
-                    
-                    <div className="flex items-start space-x-4">
-                      <div className="w-12 h-12 bg-emerald-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                        <Mail className="h-6 w-6 text-emerald-600" />
-                      </div>
-                      <div>
-                        <h4 className="font-semibold text-gray-900 mb-1">Email</h4>
-                        <p className="text-gray-600">info@scantechgroup.com</p>
-                      </div>
-                    </div>
-                    
-                    <div className="flex items-start space-x-4">
-                      <div className="w-12 h-12 bg-emerald-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                        <Phone className="h-6 w-6 text-emerald-600" />
-                      </div>
-                      <div>
-                        <h4 className="font-semibold text-gray-900 mb-1">Phone</h4>
-                        <p className="text-gray-600">+971 4 XXX XXXX</p>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              </div>
-              
-              <div>
-                <Card className="border-gray-200">
-                  <CardHeader>
-                    <CardTitle className="text-2xl text-gray-900">Send us a Message</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <form onSubmit={handleSubmit} className="space-y-4">
-                      <div>
-                        <Label htmlFor="name">Name *</Label>
-                        <Input 
-                          id="name"
-                          name="name"
-                          value={formData.name}
-                          onChange={handleInputChange}
-                          required
-                          className="mt-1"
-                          placeholder="Your name"
-                        />
-                      </div>
-                      
-                      <div>
-                        <Label htmlFor="email">Email *</Label>
-                        <Input 
-                          id="email"
-                          name="email"
-                          type="email"
-                          value={formData.email}
-                          onChange={handleInputChange}
-                          required
-                          className="mt-1"
-                          placeholder="your.email@company.com"
-                        />
-                      </div>
-                      
-                      <div>
-                        <Label htmlFor="company">Company</Label>
-                        <Input 
-                          id="company"
-                          name="company"
-                          value={formData.company}
-                          onChange={handleInputChange}
-                          className="mt-1"
-                          placeholder="Your company name"
-                        />
-                      </div>
-                      
-                      <div>
-                        <Label htmlFor="message">Message *</Label>
-                        <Textarea 
-                          id="message"
-                          name="message"
-                          value={formData.message}
-                          onChange={handleInputChange}
-                          required
-                          className="mt-1"
-                          rows={4}
-                          placeholder="Tell us about your needs..."
-                        />
-                      </div>
-                      
-                      {submitSuccess && (
-                        <div className="flex items-center space-x-2 text-emerald-600 bg-emerald-50 p-3 rounded-lg">
-                          <CheckCircle2 className="h-5 w-5" />
-                          <span className="font-medium">Message sent successfully!</span>
-                        </div>
-                      )}
-                      
-                      <Button 
-                        type="submit" 
-                        className="w-full bg-emerald-600 hover:bg-emerald-700 text-white"
-                        disabled={isSubmitting}
-                      >
-                        {isSubmitting ? 'Sending...' : 'Send Message'}
-                      </Button>
-                    </form>
-                  </CardContent>
-                </Card>
-              </div>
-            </div>
-          </div>
+      {/* CTA Section */}
+      <section className="py-20 bg-gradient-to-r from-emerald-900 to-emerald-700">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
+            Ready to Partner With Us?
+          </h2>
+          <p className="text-xl text-emerald-100 mb-8 max-w-2xl mx-auto">
+            Let's discuss how Scan Tech Group can help your business achieve its goals
+          </p>
+          <Link to="/contact">
+            <button className="bg-white hover:bg-gray-100 text-emerald-900 px-8 py-4 text-lg font-semibold rounded-lg inline-flex items-center group transition-all">
+              Get In Touch
+              <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
+            </button>
+          </Link>
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="bg-gray-900 text-white py-12">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid md:grid-cols-4 gap-8 mb-8">
-            <div className="md:col-span-2">
-              <div className="flex items-center space-x-2 mb-4">
-                <div className="w-10 h-10 bg-gradient-to-br from-emerald-600 to-emerald-700 rounded-lg flex items-center justify-center">
-                  <span className="text-white font-bold text-xl">ST</span>
-                </div>
-                <span className="text-xl font-bold">Scan Tech Group</span>
-              </div>
-              <p className="text-gray-400 mb-4 leading-relaxed">
-                A diversified UAE-based enterprise delivering innovation, reliability, and growth across industries worldwide for over 40 years.
-              </p>
-            </div>
-            
-            <div>
-              <h4 className="font-bold text-lg mb-4">Quick Links</h4>
-              <ul className="space-y-2">
-                <li>
-                  <button onClick={() => scrollToSection('services')} className="text-gray-400 hover:text-emerald-400 transition-colors">
-                    Services
-                  </button>
-                </li>
-                <li>
-                  <button onClick={() => scrollToSection('about')} className="text-gray-400 hover:text-emerald-400 transition-colors">
-                    About Us
-                  </button>
-                </li>
-                <li>
-                  <button onClick={() => scrollToSection('contact')} className="text-gray-400 hover:text-emerald-400 transition-colors">
-                    Contact
-                  </button>
-                </li>
-              </ul>
-            </div>
-            
-            <div>
-              <h4 className="font-bold text-lg mb-4">Global Presence</h4>
-              <p className="text-gray-400">8 Countries</p>
-              <p className="text-gray-400">4 Continents</p>
-              <p className="text-gray-400">20+ Companies</p>
-            </div>
-          </div>
-          
-          <div className="border-t border-gray-800 pt-8 text-center text-gray-400">
-            <p>&copy; {new Date().getFullYear()} Scan Tech Group. All rights reserved.</p>
-          </div>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 };
