@@ -43,11 +43,11 @@ const Header = () => {
             <div className="w-12 h-12 bg-gradient-to-br from-emerald-600 to-emerald-700 rounded-lg flex items-center justify-center">
               <span className="text-white font-bold text-xl">{headerData.logoShort}</span>
             </div>
-            <span className="text-2xl font-bold text-white hidden md:block">{headerData.logo}</span>
+            <span className="text-xl font-bold text-white hidden xl:block">{headerData.logo}</span>
           </Link>
           
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center space-x-20">
+          <nav className="hidden lg:flex items-center gap-12">
             {headerData.navigation.map((item) => {
               if (item.hasDropdown) {
                 return (
@@ -59,7 +59,7 @@ const Header = () => {
                     onMouseLeave={handleMouseLeave}
                   >
                     <button
-                      className={`flex items-center space-x-1 font-medium transition-colors text-lg ${
+                      className={`flex items-center space-x-1 font-medium transition-colors text-lg whitespace-nowrap ${
                         location.pathname.startsWith('/services')
                           ? 'text-emerald-400'
                           : 'text-gray-300 hover:text-emerald-400'
@@ -134,7 +134,7 @@ const Header = () => {
                 <Link
                   key={item.id}
                   to={item.path}
-                  className={`font-medium transition-colors text-lg ${
+                  className={`font-medium transition-colors text-lg whitespace-nowrap ${
                     isActive(item.path)
                       ? 'text-emerald-400'
                       : 'text-gray-300 hover:text-emerald-400'
@@ -144,13 +144,13 @@ const Header = () => {
                 </Link>
               );
             })}
-            
-            <Link to="/contact">
-              <Button className="bg-emerald-600 hover:bg-emerald-700 text-white ml-12 text-base px-6 py-2.5">
-                Contact Us
-              </Button>
-            </Link>
           </nav>
+          
+          <Link to="/contact" className="hidden lg:block">
+            <Button className="bg-emerald-600 hover:bg-emerald-700 text-white text-base px-6 py-2.5 whitespace-nowrap">
+              Contact Us
+            </Button>
+          </Link>
 
           {/* Mobile Menu Button */}
           <button
