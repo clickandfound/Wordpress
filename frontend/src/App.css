@@ -6,6 +6,7 @@ html {
 /* Remove default App centering */
 .App {
     min-height: 100vh;
+    background-color: #111827;
 }
 
 /* Button hover effects */
@@ -34,13 +35,13 @@ textarea:focus {
     box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.1);
 }
 
-/* Custom scrollbar */
+/* Custom scrollbar - Dark theme */
 ::-webkit-scrollbar {
     width: 10px;
 }
 
 ::-webkit-scrollbar-track {
-    background: #f1f1f1;
+    background: #1f2937;
 }
 
 ::-webkit-scrollbar-thumb {
@@ -50,4 +51,23 @@ textarea:focus {
 
 ::-webkit-scrollbar-thumb:hover {
     background: #047857;
+}
+
+/* Hero slider fade animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.fade-in {
+    animation: fadeIn 1s ease-in-out;
+}
+
+/* Smooth transitions for links */
+a {
+    transition: color 0.3s ease;
 }
