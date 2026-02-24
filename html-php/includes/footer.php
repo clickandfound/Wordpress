@@ -1,5 +1,5 @@
     <!-- Footer -->
-    <footer class="bg-gray-50 border-t border-gray-200">
+    <footer class="bg-gradient-to-br from-emerald-50 via-green-50 to-gray-50 border-t-2 border-emerald-100">
         <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-16">
             <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12">
                 <!-- About Column -->
@@ -15,15 +15,15 @@
                     </p>
                     <div class="flex items-center space-x-2">
                         <div class="flex items-center space-x-4">
-                            <div class="px-4 py-2 bg-white border border-gray-200 rounded-lg shadow-sm">
+                            <div class="px-4 py-2 bg-white border-2 border-emerald-200 rounded-xl shadow-sm">
                                 <span class="font-bold text-emerald-600">40+</span>
                                 <span class="text-xs text-gray-500 ml-1">Years</span>
                             </div>
-                            <div class="px-4 py-2 bg-white border border-gray-200 rounded-lg shadow-sm">
+                            <div class="px-4 py-2 bg-white border-2 border-emerald-200 rounded-xl shadow-sm">
                                 <span class="font-bold text-emerald-600">8</span>
                                 <span class="text-xs text-gray-500 ml-1">Countries</span>
                             </div>
-                            <div class="px-4 py-2 bg-white border border-gray-200 rounded-lg shadow-sm">
+                            <div class="px-4 py-2 bg-white border-2 border-emerald-200 rounded-xl shadow-sm">
                                 <span class="font-bold text-emerald-600">20+</span>
                                 <span class="text-xs text-gray-500 ml-1">Companies</span>
                             </div>
@@ -33,7 +33,7 @@
                 
                 <!-- Quick Links -->
                 <div>
-                    <h4 class="font-bold text-lg mb-6 text-gray-900">Quick Links</h4>
+                    <h4 class="font-bold text-lg mb-6 text-emerald-700">Quick Links</h4>
                     <ul class="space-y-3">
                         <li><a href="index.php" class="text-gray-600 hover:text-emerald-600 transition-colors">Home</a></li>
                         <li><a href="services.php" class="text-gray-600 hover:text-emerald-600 transition-colors">Services</a></li>
@@ -44,7 +44,7 @@
                 
                 <!-- Services -->
                 <div>
-                    <h4 class="font-bold text-lg mb-6 text-gray-900">Our Services</h4>
+                    <h4 class="font-bold text-lg mb-6 text-emerald-700">Our Services</h4>
                     <ul class="space-y-3">
                         <?php foreach ($servicesData as $service): ?>
                             <li>
@@ -58,17 +58,17 @@
             </div>
             
             <!-- Contact Info -->
-            <div class="mt-12 pt-8 border-t border-gray-200">
+            <div class="mt-12 pt-8 border-t-2 border-emerald-100">
                 <div class="grid md:grid-cols-3 gap-6 mb-8">
                     <div class="flex items-start space-x-3">
-                        <div class="w-10 h-10 bg-emerald-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                        <div class="w-10 h-10 bg-gradient-to-br from-emerald-500 to-green-500 rounded-lg flex items-center justify-center flex-shrink-0 shadow-md">
                             <svg class="h-5 w-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
                             </svg>
                         </div>
                         <div>
-                            <h5 class="font-semibold mb-1 text-gray-900">Location</h5>
+                            <h5 class="font-semibold mb-1 text-emerald-800">Location</h5>
                             <p class="text-gray-600 text-sm">Business Bay, Dubai, UAE</p>
                         </div>
                     </div>
@@ -80,7 +80,7 @@
                             </svg>
                         </div>
                         <div>
-                            <h5 class="font-semibold mb-1 text-gray-900">Phone</h5>
+                            <h5 class="font-semibold mb-1 text-emerald-800">Phone</h5>
                             <p class="text-gray-600 text-sm">+971 4 XXX XXXX</p>
                         </div>
                     </div>
@@ -92,7 +92,7 @@
                             </svg>
                         </div>
                         <div>
-                            <h5 class="font-semibold mb-1 text-gray-900">Email</h5>
+                            <h5 class="font-semibold mb-1 text-emerald-800">Email</h5>
                             <p class="text-gray-600 text-sm">info@scantechgroup.com</p>
                         </div>
                     </div>
@@ -100,7 +100,7 @@
             </div>
             
             <!-- Copyright -->
-            <div class="text-center pt-8 border-t border-gray-200">
+            <div class="text-center pt-8 border-t-2 border-emerald-100">
                 <p class="text-gray-500 text-sm">
                     &copy; <?php echo date('Y'); ?> Scan Tech Group. All rights reserved.
                 </p>

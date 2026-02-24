@@ -73,7 +73,7 @@ $currentPage = basename($_SERVER['PHP_SELF']);
                 </nav>
                 
                 <a href="contact.php" class="hidden lg:block">
-                    <button class="bg-emerald-600 hover:bg-emerald-700 text-white text-base px-6 py-2.5 rounded-xl transition-all whitespace-nowrap shadow-md hover:shadow-lg">
+                    <button class="bg-gradient-to-r from-emerald-600 to-green-600 hover:from-emerald-700 hover:to-green-700 text-white text-base px-6 py-2.5 rounded-xl transition-all whitespace-nowrap shadow-md hover:shadow-lg">
                         Contact Us
                     </button>
                 </a>
