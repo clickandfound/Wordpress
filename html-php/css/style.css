@@ -1,4 +1,4 @@
-/* Custom styles for Scan Tech Group */
+/* Custom styles for Scan Tech Group - Modern Light Design */
 
 html {
     scroll-behavior: smooth;
@@ -16,7 +16,7 @@ button, a {
 }
 
 button:hover {
-    transform: translateY(-1px);
+    transform: translateY(-2px);
 }
 
 button:active {
@@ -41,13 +41,13 @@ button:active {
     z-index: 2;
 }
 
-/* Custom scrollbar */
+/* Custom scrollbar - Light theme */
 ::-webkit-scrollbar {
     width: 10px;
 }
 
 ::-webkit-scrollbar-track {
-    background: #1f2937;
+    background: #f3f4f6;
 }
 
 ::-webkit-scrollbar-thumb {
