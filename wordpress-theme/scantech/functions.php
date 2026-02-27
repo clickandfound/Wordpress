@@ -3,6 +3,9 @@
  * Scan Tech Group Theme Functions
  */
 
+// Include demo import configuration
+require_once get_template_directory() . '/inc/demo-import.php';
+
 // Theme Setup
 function scantech_setup() {
     // Add theme support
